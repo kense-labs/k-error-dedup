@@ -1,0 +1,8 @@
+{
+  "scope": "重复错误指纹合并表，按 (code, site_id) 键聚合重复错误并累计出现次数与首次/末次时间戳，满容时不覆盖已有分组。",
+  "domain": "容量上限 1..3 下依次注入相同错误码但不同位置及重复事件，校验精确双键去重、计数守恒与满表拒绝。",
+  "mutant": [
+    "if tbl.codes[i] == ev.code && tbl.sites[i] == ev.site_id",
+    "if tbl.codes[i] == ev.code"
+  ]
+}
