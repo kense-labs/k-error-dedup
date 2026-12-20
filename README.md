@@ -1,6 +1,6 @@
 # k-error-dedup
 
-K0075 · 重复错误合并 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0075 · 重复错误合并 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 重复错误指纹合并表，按 (code, site_id) 键聚合重复错误并累计出现次数与首次/末次时间戳，满容时不覆盖已有分组。
 
@@ -11,7 +11,7 @@ K0075 · 重复错误合并 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import error_dedup;`：
 
 ```sh
-k add kense-labs/k-error-dedup --version "^0.1.0"
+k add kense-labs/k-error-dedup --version "^0.1.1"
 k lock
 k audit
 ```
