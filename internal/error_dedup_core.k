@@ -1,4 +1,4 @@
-namespace core;
+namespace error_dedup_core;
 import std;
 
 fn sum_counts(counts: i64[32], n: i64) -> i64 {

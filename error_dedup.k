@@ -1,6 +1,6 @@
 namespace error_dedup;
 import std;
-import .internal.core;
+import .internal.error_dedup_core;
 
 struct ErrorEvent {
     code:    i64 = 0,
@@ -56,5 +56,5 @@ fn group_errors(tbl: DedupTable&, ev: ErrorEvent, group_idx: i64&) -> i64 {
 }
 
 fn invariant_total(tbl: DedupTable&) -> bool {
-    return core::sum_counts(tbl.hits, tbl.group_count) == tbl.total_events;
+    return error_dedup_core::sum_counts(tbl.hits, tbl.group_count) == tbl.total_events;
 }
