@@ -1,6 +1,6 @@
 package {
     name = "error_dedup"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0075 K 重复错误合并 (基础库 / 错误与诊断)"

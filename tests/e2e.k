@@ -16,5 +16,10 @@ fn main() {
 
     // 03: existing group still accepted when table is full
     assert(error_dedup::group_errors(tbl, error_dedup::ErrorEvent { code: 404, site_id: 2, ts: 50 }, g) == 0 && g == 1 && tbl.hits[1] == 2);
+
+    // 04: invalid error code diagnostic
+    let rc_inv = error_dedup::group_errors(tbl, error_dedup::ErrorEvent { code: 0, site_id: 1, ts: 60 }, g);
+    assert(rc_inv == 1 && g == -1 && error_dedup::dedup_diagnostic(rc_inv) == "invalid error code or table limit");
+    assert(error_dedup::dedup_diagnostic(0) == "ok");
     print("E2E OK");
 }
