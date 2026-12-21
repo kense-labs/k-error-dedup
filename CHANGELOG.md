@@ -2,6 +2,11 @@
 
 All notable changes to `k-error-dedup` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- `reset_table`, `find_group`, `top_group`, `group_span`, and `unique_ratio_bps` for error group lookup, ranking, and deduplication metrics.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

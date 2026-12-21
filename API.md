@@ -3,8 +3,14 @@
 建议导入名为 `error_dedup`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-group_errors(input, options) -> Result
-dedup_diagnostic(error) -> Diagnostic
+group_errors(tbl, ev, group_idx) -> i64
+invariant_total(tbl) -> bool
+find_group(tbl, code, site_id) -> i64
+top_group(tbl) -> i64
+group_span(tbl, idx) -> i64
+unique_ratio_bps(tbl) -> i64
+reset_table(tbl)
+dedup_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

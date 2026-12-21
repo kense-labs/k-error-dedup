@@ -28,4 +28,15 @@ fn main() {
             }
         }
     }
+    var tbl = error_dedup::DedupTable { max_groups: 4, .. };
+    var g: i64 = -1;
+    let _ = error_dedup::group_errors(tbl, error_dedup::ErrorEvent { code: 10, site_id: 1, ts: 100 }, g);
+    let _ = error_dedup::group_errors(tbl, error_dedup::ErrorEvent { code: 20, site_id: 2, ts: 110 }, g);
+    let _ = error_dedup::group_errors(tbl, error_dedup::ErrorEvent { code: 20, site_id: 2, ts: 135 }, g);
+    let f = error_dedup::find_group(tbl, 20, 2);
+    let top = error_dedup::top_group(tbl);
+    let span = error_dedup::group_span(tbl, 1);
+    let bps = error_dedup::unique_ratio_bps(tbl);
+    error_dedup::reset_table(tbl);
+    law(k, true, f == 1, top == 1 && span == 25 && bps == 6666 && tbl.group_count == 0);
 }
