@@ -32,9 +32,9 @@ fn group_errors(tbl: DedupTable&, ev: ErrorEvent, group_idx: i64&) -> i64 {
     }
     for i in tbl.group_count {
         if tbl.codes[i] == ev.code && tbl.sites[i] == ev.site_id {
-            tbl.hits[i] += 1;
-            if ev.ts < tbl.first_ts[i] { tbl.first_ts[i] = ev.ts; }
-            if ev.ts > tbl.last_ts[i] { tbl.last_ts[i] = ev.ts; }
+            tbl.hits[(i) & 31] += 1;
+            if ev.ts < tbl.first_ts[(i) & 31] { tbl.first_ts[(i) & 31] = ev.ts; }
+            if ev.ts > tbl.last_ts[(i) & 31] { tbl.last_ts[(i) & 31] = ev.ts; }
             tbl.total_events += 1;
             group_idx = i;
             return 0;
@@ -44,11 +44,11 @@ fn group_errors(tbl: DedupTable&, ev: ErrorEvent, group_idx: i64&) -> i64 {
         return 2;
     }
     let idx = tbl.group_count;
-    tbl.codes[idx] = ev.code;
-    tbl.sites[idx] = ev.site_id;
-    tbl.hits[idx] = 1;
-    tbl.first_ts[idx] = ev.ts;
-    tbl.last_ts[idx] = ev.ts;
+    tbl.codes[(idx) & 31] = ev.code;
+    tbl.sites[(idx) & 31] = ev.site_id;
+    tbl.hits[(idx) & 31] = 1;
+    tbl.first_ts[(idx) & 31] = ev.ts;
+    tbl.last_ts[(idx) & 31] = ev.ts;
     tbl.group_count += 1;
     tbl.total_events += 1;
     group_idx = idx;
