@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `683b0eccb147a32444940d20874456282566131d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `bffeefa6e8f7d490a363fb8659bab58d9f2025f3`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为重复错误指纹合并表，按 (code, site_id) 键聚合重复错误并累计出现次数与首次/末次时间戳，满容时不覆盖已有分组。
-- [独立判据及枚举](model.k) 生成 18 个观察值，期望为真的有 7 个，为假的有 11 个。
+- [独立判据及枚举](model.k) 生成 19 个观察值，期望为真的有 8 个，为假的有 11 个。
 - 输入边界为容量上限 1..3 下依次注入相同错误码但不同位置及重复事件，校验精确双键去重、计数守恒与满表拒绝。
-- 契约文件 SHA-256 为 `22ab465c772f4a826b82c93860c459c8e529cd0a7a694d6a40747777d3a24cf7`。
+- 契约文件 SHA-256 为 `a77b135c2852782b0d8061bb64c17e923c28ef65383ddf1f0e3b720de225f905`。
 
 ## 结果
 
 ```text
-states: 35 generated, 18 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=17 Evaluate=17
-VERDICT: PASS
 states: 37 generated, 19 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=18 Evaluate=18
+VERDICT: PASS
+states: 39 generated, 20 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=19 Evaluate=19
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if tbl.codes[i] == ev.code && tbl.sites[i] == ev.site_id` 改为 `if tbl.codes[i] == ev.code` 后，第 3 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if tbl.codes[(i) & 31] == ev.code && tbl.sites[(i) & 31] == ev.site_id {` 改为 `if tbl.codes[(i) & 31] == ev.code {` 后，第 3 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
